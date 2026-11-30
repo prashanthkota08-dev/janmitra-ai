@@ -1,0 +1,12 @@
+services:
+  janmitra:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      JANMITRA_DB: /data/cases.db
+    volumes:
+      - case-data:/data
+volumes:
+  case-data:
